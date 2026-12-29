@@ -1,0 +1,16 @@
+和钰服装 · 全厂漫游 26
+院落使用了两份 CC BY 4.0 三维网格。两份原作均来自 Sketchfab，通过 Objaverse 的公开镜像取得。以下标题与作者依各模型的发布页记录。
+
+VW Tiguan 2021 — Hyap
+https://sketchfab.com/3d-models/vw-tiguan-2021-0a11d748fd8f4b3f9bc879aed8d6d208
+
+Suzuki Carry Minivan — ProPolyModels
+https://sketchfab.com/3d-models/suzuki-carry-minivan-5c0007c0c6ed4d298b8c80646efa09d2
+
+两项原作均使用 Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+本项目对网格坐标、比例、拆件、车漆、玻璃、灯罩、车牌、间接光与放置做了调整，另为浏览器重排顶点并压缩。车牌为虚构示意。白色电动 MPV 按现场侧窗、车门、前后灯组及车顶轮廓重建，外形比例参考长安欧尚 A600 EV 的公开规格，长宽高 4510 × 1725 × 1685 毫米，轴距 2680 毫米。参考来源 https://auto.people.com.cn/n1/2019/0313/c1005-30973872.html 。模型名称用于注明来源，不能作为现场车辆年款或品牌的鉴定结果。原作者及车厂未参与本项目，未为工厂背书。
+
+分发或在官网使用时，请保留署名、来源、修改说明与许可链接，并确保页面帮助中的署名链接可用。

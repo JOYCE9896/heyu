@@ -1,0 +1,16 @@
+模型署名  |  Asset credits
+NVIDIA Corporation  ·  PhysicalAI-SimReady-Warehouse-01
+https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+The following meshes are adaptations of the visual USD assets under Props/general/
+SM_ABCFireExtinguisher_A03_01/SM_ABCFireExtinguisher_A03_01.usd
+SM_Crate_A01_Blue_01/SM_Crate_A01_Blue_01.usd
+SM_Crate_A14_Gray_01/SM_Crate_A14_Gray_01.usd
+
+Changes by the factory visualization project include mesh reduction, scale, normals,
+color and material changes, reorientation, assembly and integration in Blender and WebGL.
+No endorsement by NVIDIA is implied. This attribution concerns the listed meshes.
+以上三款网格取自 NVIDIA 数据集，用于打样间内两种白色周转筐、入口和装箱区的灭火器。
+项目调整了面数、尺寸、朝向、法线、材质与装配方式。此许可仅指列出的模型。

@@ -1,0 +1,16 @@
+和钰服装 · 院子近景 31
+
+根据现场照片量取门头文字外轮廓，再建立金属字面、包边和石材。浏览器中使用现场模型计算的地面光照、门头投影及八个方向环境采样点。没有将现场照片作为模型替身或环境背景。车窗、灯壳和金属表面的反光跟随视线变化，照明为固定的冬季傍晚。
+
+用于树干、门柱和地面的材质取自 Poly Haven，按 CC0 发布。树皮、花岗岩及混凝土细节经过缩放、调色和材质混合。纹理与现场材质存在差异。
+
+Jolcham Oak Bark 01
+https://polyhaven.com/a/jolcham_oak_bark_01
+
+Absolute Black Granite
+https://polyhaven.com/a/absolute_black_granite
+
+Cracked Concrete 02
+https://polyhaven.com/a/cracked_concrete_02
+
+https://polyhaven.com/license
