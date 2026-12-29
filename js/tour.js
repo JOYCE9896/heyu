@@ -411,13 +411,35 @@ function translate(w) {
   d.documentElement.lang = 'en'; d.title = 'Heyu factory walk-through'; node(d.body);
   new w.MutationObserver(l => { for (const m of l) m.type === 'childList' ? m.addedNodes.forEach(node) : m.type === 'attributes' ? node(m.target) : node(m.target); }).observe(d.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['title', 'aria-label'] });
 }
-const CSS = `.row small{display:none}#routes button,#near16 button{white-space:normal;line-height:1.2;padding:6px 10px}`;
+// The walk-through file is left as it was made. This hides its captions, codes and long lists from outside,
+// and leaves a joystick, a small map, and a few icon buttons.
+const CSS = `#where,#direct,#corridor24,#lock,.foot,#pos,#msg,#target,#metres,#walkinfo .line,#slide22 small,#map .head small,#scheme,#legend,#near16,#paths,.list>small,#routes button:not(#courtyard31):not(#plantTour),.pin.off{display:none!important}
+header{justify-content:flex-end}.toolbar{gap:2px;padding:5px}.toolbar button,.toolbar .icon{width:42px;min-height:42px;padding:0}#guide{font-size:0;gap:0}#guide svg{display:block!important}
+#mini i{display:none}#stick{display:flex}.bottom{justify-content:flex-end}#walkinfo{padding:5px;gap:2px}#walkinfo .icon{width:42px;min-height:42px}#slide22{min-width:0;padding:12px 26px}
+#map{width:min(620px,94vw)}#map .split{display:flex;flex-direction:column;height:min(calc(89dvh - 78px),660px)}#diagram{display:block!important;flex:1;min-height:0;height:auto!important;margin:14px 14px 0}
+#map .list{display:block!important;flex:none;height:auto;padding:0 14px 14px}#routes,#routes #courtyard31{letter-spacing:0}#routes{grid-template-columns:1fr 1fr;margin:12px 0 0;max-height:none}#routes button#courtyard31,#routes button#plantTour{grid-column:auto;height:46px;min-height:46px;font-size:14px;white-space:normal;line-height:1.2;padding:4px 10px}
+.pin{min-height:38px;padding:2px 13px;font-size:13px}#help{width:min(400px,92vw)}#help .body{padding:8px 22px 20px}#help .body p{margin:.7em 0;line-height:1.6}#help .credit{margin-top:1.4em!important;font-size:11px}
+@media(max-width:1110px){#walkinfo{top:26px}}@media(max-width:760px),(pointer:coarse){#walkinfo{top:76px}}@media(max-width:745px){#map .split{height:min(calc(100dvh - 230px),500px)}.pin{font-size:11px;padding:2px 7px;min-height:32px}}@media(max-height:500px){#map{width:min(470px,56vw);max-height:none;height:calc(100dvh - 16px)}#map .head{padding:5px 14px}.pin{font-size:10px;padding:0 5px;min-height:24px}#map .split{height:calc(100% - 47px);flex-direction:row}#diagram{margin:8px 0 8px 8px}#map .list{align-self:center;width:142px;padding:0 10px}#routes{grid-template-columns:1fr}}`;
+// room on the map -> where you land when you tap it
+const LAND = { 装箱: 'B02', 整烫: 'P01', 缝纫: 'S01', 打样: 'F01', 裁剪: 'C01', 院落: 'Y04', 办公室: 'O01' };
+const HOW = { zh: ['拖动画面转头', '左下角摇杆走动，也可以用键盘 W A S D', '点门就能打开'], en: ['Drag to look around', 'Walk with the joystick, or W A S D on a keyboard', 'Tap a door to open it'] };
+function simplify(d, lang) {
+  const map = d.querySelector('#map');
+  const C = d.defaultView.CanvasRenderingContext2D.prototype, fill = C.fillText; C.fillText = function (t, ...r) { if (t !== '走廊' && t !== en('走廊')) fill.call(this, t, ...r); };
+  for (const p of d.querySelectorAll('.pin')) { const jump = d.querySelector(`.row[data-id="${LAND[p.textContent]}"] .jump`); if (!jump) { p.className = "pin off"; continue; } p.onclick = () => { map.close(); jump.click(); }; }
+  d.querySelector('#courtyard31').textContent = lang === 'zh' ? '从大门跟着走' : 'Guided walk from the gate';
+  d.querySelector('#plantTour').textContent = lang === 'zh' ? '走遍全厂' : 'Walk the whole factory';
+  const door = d.querySelector('#slide22 strong'), plain = () => { const shut = /关|close/i.test(door.textContent), t = lang === 'zh' ? shut ? '关门' : '开门' : shut ? 'Close door' : 'Open door'; if (door.textContent !== t) door.textContent = t; }; // drop the door's name
+  plain(); new d.defaultView.MutationObserver(plain).observe(door, { childList: true, characterData: true, subtree: true });
+  const body = d.querySelector('#help .body'), links = [...body.querySelectorAll('a')], credit = d.createElement('p'); credit.className = 'credit'; // the model licences ask for these links to stay
+  links.forEach((a, i) => credit.append(i ? '　' : '', a)); body.replaceChildren(...HOW[lang === 'zh' ? 'zh' : 'en'].map(t => { const p = d.createElement('p'); p.textContent = t; return p; }), credit);
+}
 let timer;
 export function openTour(dlg, url, hash, lang) {
   dlg.querySelector('iframe')?.remove(); const f = document.createElement('iframe'); f.title = lang === 'zh' ? '工厂 3D 漫游' : '3D factory walk-through'; f.allow = 'fullscreen; pointer-lock'; f.src = `${url}#${hash}`; dlg.append(f); dlg.showModal();
   clearInterval(timer); timer = setInterval(() => { // same site, so the page can be reached as soon as its markup is there
     let d; try { d = f.contentDocument; } catch { return clearInterval(timer); } if (!d || f.contentWindow.location.href === 'about:blank' || !d.querySelector('#curtain') || d.readyState === 'loading') return;
-    clearInterval(timer); const s = d.createElement('style'); s.textContent = CSS; d.head.append(s); if (lang !== 'zh') translate(f.contentWindow); f.contentWindow.focus();
+    clearInterval(timer); const s = d.createElement('style'); s.textContent = CSS; d.head.append(s); simplify(d, lang); if (lang !== 'zh') translate(f.contentWindow); f.contentWindow.focus();
   }, 40);
 }
 export function closeTour(dlg) { clearInterval(timer); dlg.querySelector('iframe')?.remove(); } // dropping the frame frees its memory

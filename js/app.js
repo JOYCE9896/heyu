@@ -1,4 +1,4 @@
-import { openTour, closeTour } from './tour.js';
+import { openTour, closeTour } from './tour.js?6';
 import { init, gl, FULL, HEAD, NOISE, program, use, quad, target, free, begin, end, clamp, lerp, ease, damp } from './gl.js';
 import { Bloom, Plate, Ribbon } from './scenes-film.js';
 import { Factory, Line } from './scenes-rooms.js';
