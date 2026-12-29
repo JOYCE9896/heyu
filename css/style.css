@@ -34,7 +34,7 @@ body[data-scene="0"] nav{opacity:0;pointer-events:none}
 nav{transition:opacity .8s}
 
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.7rem 1.6rem;background:var(--ink);color:var(--paper);border-radius:4px;font-weight:560;transition:transform .5s var(--e),background .4s,color .4s;white-space:nowrap}
-.btn::before{content:"";position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:2px;opacity:.38;transition:inset .5s var(--e),opacity .4s}
+.btn::before{content:"";pointer-events:none;position:absolute;inset:4px;border:1.5px dashed currentColor;border-radius:2px;opacity:.38;transition:inset .5s var(--e),opacity .4s}
 .btn:hover::before{inset:7px;opacity:.9}
 .btn:active{transform:scale(.97)}
 .btn.line{background:color-mix(in srgb,var(--paper) 26%,transparent);color:var(--ink);backdrop-filter:blur(10px)}
@@ -145,6 +145,6 @@ dialog .btn{position:absolute;right:var(--pad);top:clamp(1rem,2vw,1.7rem)}
 #tour[open]{display:grid;grid-template-rows:auto 1fr}
 #tour .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem var(--pad);background:#1d1328}
 #tour .bar b{font:500 1.05rem/1.2 var(--display);letter-spacing:-.02em}
-#tour .btn{position:static;min-height:2.75rem;padding:.4rem 1.2rem;background:var(--cotton);color:var(--night)}
+#tour .btn{position:relative;right:auto;top:auto;min-height:2.75rem;padding:.4rem 1.2rem;background:var(--cotton);color:var(--night)}
 #soon{display:grid;gap:.7rem}.col .acts{display:flex;flex-wrap:wrap;gap:.7rem;pointer-events:auto}
 @media (max-width:820px),(orientation:portrait){#soon .btn,#room .btn{min-height:2.9rem;padding:.5rem 1rem;font-size:.95rem}#factory .whole{display:none}#tour .bar b{font-size:.95rem}}
